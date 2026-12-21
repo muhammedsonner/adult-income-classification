@@ -1,0 +1,5 @@
+Model,Accuracy,Precision (>50K),Recall (>50K),F1 (>50K),ROC-AUC
+HistGradientBoosting,0.8702,0.7758,0.6437,0.7036,0.926
+Random Forest,0.8661,0.782,0.6108,0.6859,0.9192
+MLP (Neural Net),0.8529,0.724,0.6228,0.6696,0.909
+Logistic Regression,0.8398,0.7077,0.5633,0.6273,0.8929

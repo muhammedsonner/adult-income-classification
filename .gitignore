@@ -31,3 +31,8 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Saved model artifacts
+models/*.joblib
+models/*.pkl
+

@@ -2,16 +2,59 @@
 
 Bu proje, **Adult Income (Census Income)** veri setini kullanarak bir bireyin yıllık gelirinin **50.000$ üzeri (`>50K`)** mi yoksa **50.000$ ve altı (`<=50K`)** mı olduğunu tahmin etmeyi amaçlayan bir makine öğrenmesi (ikili sınıflandırma) çalışmasıdır.
 
-## Proje Amacı
+## Proje Yapısı
 
-Yaş, eğitim düzeyi, çalışma sınıfı, meslek, medeni durum ve haftalık çalışma saati gibi demografik ve çalışma hayatına dair özellikleri kullanarak gelir düzeyini sınıflandıran modeller geliştirmek ve bu modellerin performanslarını karşılaştırmaktır.
+```text
+adult-income-classification/
+├── data/
+│   └── raw/
+│       └── adult_income_dataset.csv
+├── models/
+├── notebooks/
+│   └── main.ipynb
+├── reports/
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── data.py
+│   ├── preprocessing.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── main.py
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
 
-## Planlanan Aşamalar
+- `data/raw/`: Ham veri seti
+- `notebooks/`: Keşif ve deneme çalışmaları için Jupyter notebook
+- `src/`: Modüler Python kaynak kodları (`config`, `data`, `preprocessing`, `train`, `evaluate`, `main`)
+- `models/`: Eğitilen en iyi model çıktıları (`*.joblib` dosyaları `.gitignore` ile hariç tutulur)
+- `reports/`: Model karşılaştırma metrikleri (`model_comparison.csv`)
 
-- Veri setinin incelenmesi ve keşifçi veri analizi (EDA)
-- Eksik verilerin işlenmesi, veri temizleme ve ön işleme (encoding, ölçeklendirme)
-- Farklı sınıflandırma modellerinin eğitilmesi ve karşılaştırılması
-- Model performanslarının değerlendirilmesi ve iyileştirilmesi
+## Kurulum
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Çalıştırma
+
+Proje kök dizininden:
+
+```powershell
+python -m src.main
+```
+
+Komut çalıştırıldığında tüm modeller eğitilir, karşılaştırma tablosu ekrana yazdırılır ve sonuçlar `reports/model_comparison.csv` dosyasına, en iyi model (ROC-AUC'ye göre) `models/best_model.joblib` dosyasına kaydedilir.
+
+## Modeller
+
+- Logistic Regression
+- Random Forest
+- HistGradientBoosting
+- MLPClassifier
 
 ## Lisans
 
